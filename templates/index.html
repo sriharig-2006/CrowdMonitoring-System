@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crowd Monitoring System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .section {
+            margin: 30px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 80%;
+            max-width: 900px;
+        }
+        img {
+            border-radius: 8px;
+            margin: 10px;
+            max-width: 90%;
+        }
+        .upload-box {
+            margin: 20px;
+        }
+        input[type="file"] {
+            padding: 8px;
+        }
+        button {
+            padding: 10px 20px;
+            margin-left: 10px;
+            border: none;
+            background: #4CAF50;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .alert {
+            color: red;
+            font-weight: bold;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🚦 Crowd Monitoring System</h1>
+
+    <!-- Live Detection -->
+    <div class="section">
+        <h2>📹 Live Crowd Detection</h2>
+        <img src="{{ url_for('video') }}" width="640" height="480">
+        <p>(If crowd exceeds 10, a red warning will appear on video)</p>
+    </div>
+
+    <!-- Image Upload -->
+    <div class="section">
+        <h2>🖼 Upload Image for Detection</h2>
+        <form action="/upload" method="POST" enctype="multipart/form-data" class="upload-box">
+            <input type="file" name="file" accept="image/*" required>
+            <button type="submit">Upload & Detect</button>
+        </form>
+
+        {% if uploaded_image %}
+            <div>
+                <h3>Original Image:</h3>
+                <img src="{{ uploaded_image }}" alt="Uploaded Image" width="400">
+            </div>
+        {% endif %}
+
+        {% if result_image %}
+            <div>
+                <h3>Detection Result:</h3>
+                <img src="{{ result_image }}" alt="Detection Result" width="400">
+                <p><strong>People Count:</strong> {{ crowd_count }}</p>
+                
+                {% if crowd_count > 10 %}
+                    <p class="alert">⚠ ALERT: Crowd exceeds safe limit!</p>
+                    <audio id="alertSound" autoplay>
+                        <source src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg" type="audio/ogg">
+                    </audio>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
